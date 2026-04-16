@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://mongodb:27017/booking_db}
+      auto-index-creation: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-server:8761/eureka/}
+  instance:
+    hostname: user-service
+    prefer-ip-address: false
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+grpc:
+  server:
+    port: 9081
+
+jwt:
+  secret: ${JWT_SECRET:booking-app-secret-key-must-be-at-least-256-bits-long-for-HS256-algorithm}
+  expiration: ${JWT_EXPIRATION:3600000}
